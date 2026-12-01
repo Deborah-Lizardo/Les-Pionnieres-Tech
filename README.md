@@ -1,42 +1,41 @@
-# **Les Pionnières Tech - Personal Project** 🗼✨
+# Les Pionnières Tech
 
-Welcome to **Les Pionnières Tech**, a project created to **honor the  women** who have made groundbreaking contributions in the field of assistive technology, celebrating their innovations in an industry traditionally dominated by men.👩‍💻
+**Les Pionnières Tech** is a website that honors women who made important contributions to technology, especially to **assistive technology**, in an industry long dominated by men.
 
-**Assistive technology** plays a crucial role in promoting digital inclusion, ensuring accessibility and equity for all. This project not only highlights the incredible women who shaped the tech world but also strives to make the digital space more inclusive for everyone. 🌐
+Assistive technology is essential for digital inclusion. This project tells the stories of some of the women behind it and tries to be accessible itself.
 
-## **About the Project**
+**Live site:** [deborah-lizardo.github.io/Les-Pionnieres-Tech](https://deborah-lizardo.github.io/Les-Pionnieres-Tech/)
 
-**Les Pionnières Tech** is an independently developed website as part of my **Web Development** course. Built with **HTML5**, **CSS3**, and **JavaScript**, the website focuses on accessibility, aiming to create an inclusive experience for all users. 
+## Pages
 
-## 🛠️ **Technologies Used**:
+| Page | Content |
+| --- | --- |
+| Home | Women in the history of computing, from Ada Lovelace and the women of Bell Labs to today |
+| Breakthrough | Tim Berners-Lee, the W3C and the web accessibility guidelines (WCAG) |
+| Articles | Research papers on assistive technology led or co-authored by women, with links |
+| Projects | Women-led accessibility work: Bookshare, DO-IT, Chieko Asakawa, Jennifer Mankoff |
+| Unseen | Assistive technology in everyday life: screen readers, transit apps, transcription, voice assistants |
 
-- **HTML5** 🔠
-- **CSS3** 🎨
-- **JavaScript** 💻
-- **Accessibility Tools**: Color Contrast Analyser, Luminosity Contrast Ratio 🟩🔍
+## Technologies
 
-## 🌐 **Accessibility**
+- HTML5
+- CSS3
+- JavaScript
 
-This project follows **AAA WCAG guidelines**, ensuring it meets the highest standards for web accessibility. Tools like the **Color Contrast Analyser** and **Luminosity Contrast Ratio** have been applied to ensure that color contrasts are optimized for a universally accessible browsing experience. ♿🔎
+## Accessibility
 
-## **What's Next?**
+- Buttons to increase or decrease the font size and the line spacing.
+- Text contrast of at least 7:1 (WCAG AAA), checked with the **Color Contrast Analyser** and the **Luminosity Contrast Ratio** tool.
+- No violations in an automated **axe-core** audit with the WCAG 2.2 A, AA and AAA rules (desktop and mobile).
+- Skip link, landmarks, current page marked in the menu and buttons of at least 44 × 44 px.
+- Descriptive alternative text on images.
+- Visible focus outline for keyboard navigation.
+- Layout that adapts to tablets and phones.
 
-This project is a **work in progress**, with future plans to **expand** and **improve** the site, adding more content and refining the code. My goal is to create a space where women’s contributions to assistive technology are celebrated, and the digital experience is accessible for all. 🏗️🎯
+## About
 
-## **Honoring the Pioneers of Assistive Technology**
+Personal project created in 2024 (2nd semester) for my **Web Development** course and revised in 2026.
 
-This project is a **continuous tribute** to the women who have paved the way for the advancement of assistive technology. As we say in French, *"C’est grâce à elles que la technologie avance"*—It is thanks to them that technology moves forward. 
+*"C'est grâce à elles que la technologie avance."* (It is thanks to them that technology moves forward.)
 
-##  **How to Access:**
-
-To explore the site, click [here](https://deborah-lizardo.github.io/Les-Pionnieres-Tech/) and immerse yourself in the stories of inspiring women pioneers in assistive technology!
-
-## **Looking Ahead:**
-
-- I am committed to **improving the code** and expanding the content
-
-Created with a commitment to inclusion💻
-
-À bientôt!🥂
-
-
+À bientôt!

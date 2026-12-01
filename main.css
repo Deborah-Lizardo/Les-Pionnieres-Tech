@@ -30,7 +30,9 @@
 
 :root {
     /* main colors*/
-    --title-color: #B57031;
+    /* #D9965A reaches 7:1 on the background (WCAG AAA); #B57031 is kept for borders */
+    --title-color: #D9965A;
+    --accent-border: #B57031;
     --main-text:#5F4B2B;
     --secondery-border: #2f2515;
     --main-background: #20180C;
@@ -46,15 +48,13 @@
 
 body {
     background-color: var(--main-background);
-    zoom: 0.8;
-
 }
 
 
 .info .button .btn{
     font-family: var(--text-font), sans-serif;
     background-color: var(--title-color);
-    border: var(--main-text) 2px solid;
+    border: var(--accent-border) 2px solid;
     padding: 1rem 4rem;
     max-width: 300px;
     min-width: 150px;
@@ -67,7 +67,8 @@ body {
 
 .info .button a {
     font-size: 1.3rem;
-    color: var(--text-color);
+    color: var(--main-background);
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
     display: inline-block;
@@ -95,7 +96,11 @@ header .container {
 
 header nav {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem 0;
+    width: 100%;
 }
 
 header .name  h1 {
@@ -112,27 +117,37 @@ header nav a {
     font-size: 1.5rem;
     text-decoration: none;
     color: var(--text-color);
-    padding: 15px 60px;
+    padding: 0.75rem clamp(0.6rem, 2vw, 2rem);
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
 
+header nav a:hover,
+header nav a.select {
+    color: var(--title-color);
+    border-bottom-color: var(--title-color);
 }
 
 .accessibility-buttons {
     position: fixed;
-    top: 20px;
-    left: 0;
+    bottom: 1rem;
+    left: 1rem;
     background-color: var(--main-background);
-    padding: 7px;
-    margin-left: 2rem;
-    border-radius: 5px;
+    border: var(--default-border);
+    padding: 0.25rem;
+    border-radius: var(--default-radius);
     z-index: 1000;
 }
 
 .accessibility-buttons button {
-    margin: 5px;
+    margin: 4px;
     padding: 10px;
+    min-width: 44px;
+    min-height: 44px;
     font-size: 16px;
+    font-weight: 600;
     background-color: var(--title-color);
-    color: var(--text-color);
+    color: var(--main-background);
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -140,6 +155,7 @@ header nav a {
 
 .accessibility-buttons button:hover {
     background-color: var(--text-color);
+    color: var(--main-background);
 }
 
 
@@ -161,11 +177,11 @@ header nav a {
 .about .project {
     position: relative;
     width: 100%;
-    height: 100vh;
+    min-height: 85vh;
+    padding: 3rem 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: auto;
 }
 
 
@@ -185,7 +201,7 @@ header nav a {
 
 .card h2, .examples article h3 {
     font-family: var(--title-font), cursive;
-    font-size: 3rem;
+    font-size: clamp(2rem, 5vw, 3rem);
     color: var(--title-color);
     margin-bottom: 1.5rem;
 }
@@ -232,12 +248,24 @@ main {
     color: var(--text-color);
 }
 
+.image {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--default-radius);
+}
+
 .info .image img {
-    display: inline-block;
-    height: 700px;
-    margin-bottom: 1.5rem;
+    max-height: 560px;
+    width: auto;
+    margin-bottom: 1rem;
     margin-top: 1.5rem;
-    max-width: 1000px;
 }
 
 
@@ -246,7 +274,11 @@ cite a {
     color: var(--title-color);
     font-weight: normal;
     transition: color 0.3s ease;
-    font-size: 1.3rem;
+    font-size: 1.1rem;
+}
+
+cite a:hover {
+    color: var(--text-color);
 }
 
 
@@ -296,12 +328,23 @@ main .info p, main .projects p, .examples article p , .projects ol li{
     font-size: 1rem;
 }
 
-.quote h4{
-    font-family: var(--title-font), cursive;
-    margin-top: 2rem;
-    font-size: 2rem;
-    margin-bottom: 2rem;
+.quote {
+    margin: 3rem auto 0;
+    max-width: 50rem;
+}
 
+.quote blockquote p {
+    font-family: var(--title-font), cursive;
+    font-size: 2rem;
+    line-height: 1.4;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+.quote figcaption {
+    font-family: var(--text-font), sans-serif;
+    font-size: 1.2rem;
+    color: var(--title-color);
 }
 
 .select{
@@ -339,3 +382,145 @@ footer a:hover {
     color: var(--main-text);
 }
 
+/* Readability: long text in a comfortable column, aligned to the left */
+main .info p,
+main .projects p,
+.examples article p {
+    max-width: 72ch;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.card p {
+    max-width: 65ch;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+main .projects ol li {
+    margin-bottom: 4rem;
+}
+
+/* Text read by screen readers only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Link that lets keyboard users jump over the menu */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 2000;
+    padding: 0.75rem 1rem;
+    background-color: var(--title-color);
+    color: var(--main-background);
+    font-family: var(--text-font), sans-serif;
+    font-weight: 600;
+    border-radius: var(--default-radius);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Visible focus for keyboard users */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--title-color);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Medium screens: keep the menu on one line */
+@media (min-width: 769px) and (max-width: 1200px) {
+    header nav a {
+        font-size: 1.15rem;
+        padding: 0.75rem 0.9rem;
+    }
+
+    header .name h1 {
+        font-size: 1.6rem;
+    }
+}
+
+/* Small screens */
+@media (max-width: 768px) {
+    header .name {
+        order: -2;
+        width: 100%;
+        text-align: center;
+    }
+
+    header nav a {
+        font-size: 1.1rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .card p,
+    main .info p,
+    main .projects p,
+    .examples article p {
+        font-size: 1.15rem;
+    }
+
+    main {
+        padding: 1.25rem 1rem 5rem;
+    }
+
+    main .info h3,
+    main .projects .title h3,
+    .quote blockquote p {
+        font-size: 1.6rem;
+    }
+
+    .projects ol li {
+        font-size: 1.7rem;
+    }
+
+    main .title hr,
+    main .info h3,
+    .title hr {
+        width: 100%;
+    }
+
+    .info .button .btn {
+        padding: 1rem 2rem;
+    }
+
+    .accessibility-buttons {
+        position: static;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin-top: 0.5rem;
+        border: none;
+    }
+
+    .accessibility-buttons button {
+        padding: 0.5rem 0.75rem;
+        margin: 2px;
+        font-size: 14px;
+    }
+}
+
+
+footer { font-family: var(--text-font), sans-serif; }
